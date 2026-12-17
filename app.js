@@ -8,6 +8,17 @@
  let selected=new Date(today),month=new Date(today.getFullYear(),today.getMonth(),1);
  const days=document.getElementById('calendar-days'),category=document.getElementById('event-category');
  const eventsFor=d=>data.events.filter(e=>e.date===key(d)&&(category.value==='all'||category.value===e.category));
+ const artwork={
+  'tuesday-special-2026-12-15':['tuesday-prime-rib-bacon-jam.webp','Prime rib bacon jam sandwich with waffle fries'],
+  'christmas-mystery-box-2026-12-19':['christmas-party-december-19.webp','LPYC Christmas Party flyer for December 19: Mystery Amazon Box Gift Exchange']
+ };
+ function appendArtwork(container,event){
+  const item=artwork[event.id];if(!item)return;
+  const link=document.createElement('a');link.href=item[0];link.target='_blank';link.rel='noopener';
+  const image=document.createElement('img');image.src=item[0];image.alt=item[1];image.loading='lazy';
+  image.style.cssText='display:block;max-width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px;margin:12px 0';
+  link.append(image);container.append(link);
+ }
  const longDate=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  function upcoming(){
   const list=document.getElementById('upcoming-events');if(!list)return;list.replaceChildren();
@@ -33,7 +44,7 @@
    if(event.date==='2026-10-31'&&event.title.includes('Halloween')){card.classList.add('halloween-card');const art=document.createElement('a');art.className='halloween-flyer';art.href='halloween-party-2026.jpg';art.target='_blank';art.rel='noopener';art.setAttribute('aria-label','Open Halloween party flyer');const image=document.createElement('img');image.src='halloween-party-2026.jpg';image.alt='Halloween party flyer: October 31, 2026, starts at 6 p.m.; costume judging, bonfire, dancing, DJ; bring a dish';image.width=600;image.height=900;image.loading='lazy';art.append(image);card.append(art);}
    if(event.date==='2026-12-06'&&event.title.includes('Toys for Tots')){card.classList.add('toy-drive-card');const art=document.createElement('a');art.className='toy-drive-flyer';art.href='toys-for-tots-tailgate-2026.jpg';art.target='_blank';art.rel='noopener';art.setAttribute('aria-label','Open Christmas Toys for Tots Tailgate flyer');const image=document.createElement('img');image.src='toys-for-tots-tailgate-2026.jpg';image.alt='Christmas Toys for Tots Tailgate flyer: December 6 at 10 a.m.; donate a toy, enjoy food and drinks, and gather around the fire';image.width=695;image.height=900;image.loading='lazy';art.append(image);card.append(art);}
    if(event.date==='2026-11-14'&&event.title.includes('Fall Bingo')){card.classList.add('halloween-card');const art=document.createElement('a');art.className='toy-drive-flyer';art.href='fall-bingo-2026.jpg';art.target='_blank';art.rel='noopener';art.setAttribute('aria-label','Open Fall Bingo Night flyer');const image=document.createElement('img');image.src='fall-bingo-2026.jpg';image.alt='Fall Bingo Night flyer: November 14, 2026, doors open 4 p.m., bingo starts 6 p.m., $26, bring a dish to share';image.width=1080;image.height=1080;image.loading='lazy';art.append(image);card.append(art);}
-   card.append(meta,location,body,actions);if(event.date>=key(today)&&!event.noRsvp)card.append(rsvpSlot(event));list.append(card);
+   appendArtwork(card,event);card.append(meta,location,body,actions);if(event.date>=key(today)&&!event.noRsvp)card.append(rsvpSlot(event));list.append(card);
   }
  }
  function details(){
@@ -41,7 +52,7 @@
   const list=document.getElementById('day-events');list.replaceChildren();
   const events=eventsFor(selected).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
   if(!events.length){const p=document.createElement('p');p.className='empty-message';p.textContent='No confirmed events are listed for this day. Check club updates before making plans.';list.append(p);return;}
-  for(const event of events){const article=document.createElement('article');article.className='event-card';const title=document.createElement('h4');title.textContent=event.title;const p=document.createElement('p');p.textContent=`${event.time||'Time to be confirmed'} · ${event.description||''}`;article.append(title,p);if(event.time){const button=document.createElement('button');button.textContent='Add to calendar ↓';button.addEventListener('click',()=>downloadEvent(event));article.append(button);}if(event.date>=key(today)&&!event.noRsvp)article.append(rsvpSlot(event));list.append(article);}
+  for(const event of events){const article=document.createElement('article');article.className='event-card';const title=document.createElement('h4');title.textContent=event.title;const p=document.createElement('p');p.textContent=`${event.time||'Time to be confirmed'} · ${event.description||''}`;article.append(title,p);appendArtwork(article,event);if(event.time){const button=document.createElement('button');button.textContent='Add to calendar ↓';button.addEventListener('click',()=>downloadEvent(event));article.append(button);}if(event.date>=key(today)&&!event.noRsvp)article.append(rsvpSlot(event));list.append(article);}
  }
  function rsvpSlot(event){const section=document.createElement('section');section.className='event-rsvp';section.dataset.rsvpEvent=event.id;section.setAttribute('aria-label','RSVP for '+event.title);section.textContent='Member RSVPs · sign in above to respond';return section;}
  function render(){
