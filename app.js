@@ -9,6 +9,8 @@
  const days=document.getElementById('calendar-days'),category=document.getElementById('event-category');
  const eventsFor=d=>data.events.filter(e=>e.date===key(d)&&(category.value==='all'||category.value===e.category));
  const artwork={
+  'home-for-the-holidays-2026-12-19':['LPYC-Home-for-the-Holidays.jpg','Three women holding Aldi gift cards for Home for the Holidays'],
+  'santas-little-helpers-2026-12-19':['LPYC-Santas-Little-Helpers.jpg','Brandi and Shawn by the Christmas tree'],
   'tuesday-special-2026-12-15':['tuesday-prime-rib-bacon-jam.webp','Prime rib bacon jam sandwich with waffle fries'],
   'christmas-mystery-box-2026-12-19':['christmas-party-december-19.webp','LPYC Christmas Party flyer for December 19: Mystery Amazon Box Gift Exchange']
  };

@@ -2,6 +2,26 @@
 window.CLUB_DATA = {
   events: [
     {
+      id: 'home-for-the-holidays-2026-12-19',
+      date: '2026-12-19',
+      time: '',
+      noRsvp: true,
+      title: 'Home for the Holidays – Giving Back to Our Community',
+      category: 'club',
+      description: "The Spirit of Giving at LPYC. Thanks to the generosity of our members and everyone who supported our Home for the Holidays event, the La Porte Yacht Club is proud to give back to our local community this holiday season. Thank you to everyone who helped make this possible. Together, we're making a difference beyond the shores of Pine Lake!",
+      durationMinutes: 0,
+    },
+    {
+      id: 'santas-little-helpers-2026-12-19',
+      date: '2026-12-19',
+      time: '',
+      noRsvp: true,
+      title: 'Santa’s Little Helpers at LPYC! 🎅🎁',
+      category: 'club',
+      description: 'Brandi and Shawn have been busy working their Christmas magic, wrapping presents for tonight’s La Porte Yacht Club Christmas Party! Apparently, Santa has outsourced some operations to Pine Lake! Special thank you to these wonderful elves for making tonight’s celebration extra special.',
+      durationMinutes: 0,
+    },
+    {
       id: 'tuesday-special-2026-12-15',
       date: '2026-12-15',
       time: '',
