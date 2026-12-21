@@ -2,6 +2,16 @@
 window.CLUB_DATA = {
   events: [
     {
+      id: 'tuesday-specials-2026-12-22',
+      date: '2026-12-22',
+      time: '',
+      noRsvp: true,
+      title: "Tuesday's Specials",
+      category: 'dining',
+      description: 'Chicken gyro with curly fries • Chicken bacon ranch pita with curly fries. Regular menu available as well.',
+      durationMinutes: 0,
+    },
+    {
       id: 'home-for-the-holidays-2026-12-19',
       date: '2026-12-19',
       time: '',
@@ -43,9 +53,9 @@ window.CLUB_DATA = {
     },
   ],
   special: {
-    title: 'Tuesday’s Special',
-    description: 'Prime rib bacon jam with waffle fries',
-    price: '$12.99',
-    validThrough: '2026-12-15',
+    title: "Tuesday's Specials",
+    description: 'Chicken gyro with curly fries • Chicken bacon ranch pita with curly fries. Regular menu available as well.',
+    price: '',
+    validThrough: '2026-12-22',
   },
 };

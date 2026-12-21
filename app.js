@@ -15,6 +15,15 @@
   'christmas-mystery-box-2026-12-19':['christmas-party-december-19.webp','LPYC Christmas Party flyer for December 19: Mystery Amazon Box Gift Exchange']
  };
  function appendArtwork(container,event){
+  if(event.id==='tuesday-specials-2026-12-22'){
+   for(const [src,alt] of [['63071.webp','Chicken gyro with curly fries'],['63072.jpg','Chicken bacon ranch pita with curly fries']]){
+    const link=document.createElement('a');link.href=src;link.target='_blank';link.rel='noopener';
+    const image=document.createElement('img');image.src=src;image.alt=alt;image.loading='lazy';
+    image.style.cssText='display:block;max-width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:10px;margin:12px 0';
+    link.append(image);container.append(link);
+   }
+   return;
+  }
   const item=artwork[event.id];if(!item)return;
   const link=document.createElement('a');link.href=item[0];link.target='_blank';link.rel='noopener';
   const image=document.createElement('img');image.src=item[0];image.alt=item[1];image.loading='lazy';
@@ -76,6 +85,7 @@
  function updateContent(){
   const art=document.getElementById('burger-special-art');if(art)art.hidden=!(data.special?.validThrough==='2026-10-18'&&data.special.description?.includes('BIG MAC BURGER')&&data.special.description?.includes('PIZZA BURGER'));
   const oktoberfestArt=document.getElementById('oktoberfest-special-art');if(oktoberfestArt)oktoberfestArt.hidden=!(data.special?.validThrough==='2026-10-27'&&data.special.title?.includes('Oktoberfest'));
+  const tuesdayPhotos=document.getElementById('tuesday-special-photos');if(tuesdayPhotos)tuesdayPhotos.hidden=!(data.special?.validThrough==='2026-12-22'&&data.special.validThrough>=key(today)&&data.special.title==="Tuesday's Specials");
   if(data.special&&data.special.validThrough>=key(today)){document.getElementById('special-title').textContent=data.special.title;document.getElementById('special-description').textContent=[data.special.description,data.special.price].filter(Boolean).join(' · ');}
   if(data.commodore){document.getElementById('commodore-title').textContent=data.commodore.title;document.getElementById('commodore-body').textContent=data.commodore.body;document.getElementById('commodore-body').style.whiteSpace='pre-wrap';document.getElementById('commodore-signature').textContent=data.commodore.signature;}
   upcoming();render();
